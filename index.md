@@ -65,7 +65,7 @@ Uninformed 期刊（uninformed.org）经典论文的中文全译：PatchGuard �
 ## 独立文章
 
 <ul>
-{% assign essay_posts = site.categories["essay"] | where_exp: "post", "post.series != 'uninformed'" | sort: "title" %}
+{% assign essay_posts = site.categories["essay"] | where_exp: "post", "post.series != 'uninformed'" | sort: "path" | sort: "date" | reverse %}
 {% for post in essay_posts %}
 <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
 {% endfor %}

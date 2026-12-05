@@ -16,7 +16,7 @@ layout: default
 {% if page.series == "uninformed" %}
   {% assign series = site.posts | where: "series", "uninformed" | sort: "series_order" %}
 {% elsif cat == "essay" %}
-  {% assign series = site.categories[cat] | where_exp: "p", "p.series != 'uninformed'" | sort: "series_order" %}
+  {% assign series = site.categories[cat] | where_exp: "p", "p.series != 'uninformed'" | sort: "path" | sort: "date" | reverse %}
 {% else %}
   {% assign series = site.categories[cat] | sort: "series_order" %}
 {% endif %}

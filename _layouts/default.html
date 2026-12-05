@@ -63,7 +63,7 @@
     <nav class="series-nav">
       <div class="series-title">独立文章</div>
       <ul>
-        {% assign essay_posts = site.categories["essay"] | where_exp: "post", "post.series != 'uninformed'" | sort: "title" %}
+        {% assign essay_posts = site.categories["essay"] | where_exp: "post", "post.series != 'uninformed'" | sort: "path" | sort: "date" | reverse %}
         {% for post in essay_posts %}
         <li><a href="{{ post.url | relative_url }}"{% if post.url == page.url %} class="active"{% endif %}>{{ post.title }}</a></li>
         {% endfor %}
